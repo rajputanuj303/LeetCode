@@ -1,14 +1,15 @@
 class Solution {
 public:
     bool canAliceWin(int n) {
-        bool t = 0;
-        int pile = 10;
+        int remove = 10;
+        bool aliceTurn = true;
 
-        while (n >= pile) {
-            n -= pile--;
-            t ^= 1;
+        while (n >= remove) {
+            n -= remove;
+            remove--;
+            aliceTurn = !aliceTurn;
         }
 
-        return t;
+        return !aliceTurn;
     }
 };
